@@ -6,6 +6,6 @@ for i in "./day"*; do
     file=$i
 done
 
-bear -- gcc -x c "$file"/"$(basename $file)".c -Wall -Werror -O2 -isystem ./lib -o "$file"/"$(basename $file)_run"
+bear -- gcc -x c "$file"/"$(basename $file)".c -Wall -Werror -O2 -g -fsanitize=address,undefined -isystem ./lib -o "$file"/"$(basename $file)_run"
 cd "$file"
 time ./"$(basename $file)"_run
