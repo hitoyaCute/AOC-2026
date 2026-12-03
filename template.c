@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 int main() {
@@ -7,11 +8,15 @@ int main() {
         fprintf(stderr, "cant open file\n");
         return 1;
     }
-    char line_buf[256] = {0};
-    while (fgets(line_buf, sizeof line_buf, file)) {
-        line_buf[strlen(line_buf) - 1] = 0;
-        printf("%s\n", line_buf);
+    char *line = NULL;
+    size_t cap = 0;
+    ssize_t len;
+
+    while ((len = getline(&line, &cap, file)) != -1) {
+        printf("%s\n", line);
     }
+
+    free(line);
     fclose(file);
     return 0;
 }
