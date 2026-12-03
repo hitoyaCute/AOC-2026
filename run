@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+file=""
+
+for i in "./day"*; do
+    file=$i
+done
+
+bear -- gcc -x c "$file"/"$(basename $file)".c -Wall -Werror -O1 -g -isystem ./lib -o "$file"/"$(basename $file)_run"
+cd "$file"
+./"$(basename $file)"_run
