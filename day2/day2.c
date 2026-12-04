@@ -58,13 +58,14 @@ void part2(const char *inp) {
         whatever_array_append(&new, 'y');
     for (int i = 0; i < o_count; ++i)
         whatever_array_append(&new, 'o');
+    whatever_array_append(&new, 0);
 
     // then count
     part1(new.items);
     whatever_array_free(&new);
 }
 
-int main() {
+int main(void) {
     FILE *file = fopen("data.txt", "r");
     if (file == 0) {
         fprintf(stderr, "cant open file\n");
