@@ -13,6 +13,8 @@ int main() {
     ssize_t len;
 
     while ((len = getline(&line, &cap, file)) != -1) {
+        if (len > 0 && line[len - 1] == '\n')
+            line[len - 1] = 0;
         printf("%s\n", line);
     }
 
