@@ -101,23 +101,10 @@ int main() {
     free(line);
     fclose(file);
 
-    /////////// test
-    // whatever_array_free(&matrix);
-    // matrix.items = "#######"
-    //                "#######"
-    //                "#######"
-    //                "#######"
-    //                "#######"
-    //                "#######"
-    //                "#######";
-    // height = 7;
-    // width = 7;
-    ////////// test end
     printf("%d %d\n", (int)width, (int)matrix.count);
     printf("part1: %d\n", part1(matrix.items, width, height));
     printf("part2: %d\n", part2(matrix.items, width, height));
 
-    if (matrix.count != 0)
-        whatever_array_free(&matrix);
+    whatever_array_free(&matrix);
     return 0;
 }
