@@ -21,21 +21,16 @@ int part1(const char *data, const int width, const int height) {
     // try 0..width-1 the -1 to make sure we still have space to grow
     for (int y = 0; y < (height - 1); ++y) {
         for (int x = 0; x < (width - 1); ++x) {
-            int square_size = 1;
             if (!is_tree(data, width, height, y, x))
                 continue;
             // try every size of the square
-            while (1) {
-                if ((x + square_size >= width) || (y + square_size >= height))
-                    break;
+            for (int square_size = 1; (x + square_size < width) && (y + square_size < height); square_size++) {
                 // check the 4 side for #
                 if (is_tree(data, width, height, y + square_size, x) &&               // bottom left
                     is_tree(data, width, height, y + square_size, x + square_size) && // bottom right
                     is_tree(data, width, height, y, x + square_size)) {               // top right
                     square_cont++;
                 }
-                // should be all possible sizes
-                square_size++;
             }
         }
     }
