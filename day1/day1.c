@@ -32,7 +32,7 @@ void part1(const IntIntmap *const intmap) {
 
     long long total = 1;
     for (int i = 0; i < 3; ++i) {
-        printf("%d:%d\n", largest[i].key, largest[i].value);
+        // printf("%d:%d\n", largest[i].key, largest[i].value);
         total *= largest[i].key;
     }
     printf("largest total: %lld\n", total);
